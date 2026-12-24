@@ -127,6 +127,15 @@ class Store:
         for start in range(0, len(points), 200):
             self.client.upsert(COLLECTION, points[start : start + 200])
 
+    def whole(self, document: str, ref: str) -> list[Passage]:
+        """All parts of one article or paragraph, in reading order."""
+        must = [
+            q.FieldCondition(key="document", match=q.MatchValue(value=document)),
+            q.FieldCondition(key="ref", match=q.MatchValue(value=ref)),
+        ]
+        points, _ = self.client.scroll(COLLECTION, q.Filter(must=must), limit=20)
+        return sorted((Passage(**p.payload) for p in points), key=lambda p: p.id)
+
     def search(
         self, query: str, document: list[str] | None = None, k: int = 5, mode: str = "hybrid"
     ) -> list[Hit]:

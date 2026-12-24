@@ -76,14 +76,25 @@ CHANGE = (
     r"by how (?:much|many)|difference|how much (?:more|less|higher|lower|larger)|percentage points"
 )
 POINTS_BACK = r"\b(that|this|these|those|it|them|they|its|their)\b"
-THAT_COUNTRY = r"\b(?:that|this|the host) (?:country|Ally|nation|member)\b|\bthe host\b"
+THAT_COUNTRY = (
+    r"\b(?:that|this|the host) (?:country|Ally|nation|member)\b|\bthe host\b"
+    r"|(?<=which of )(?:them|these|those|the \w+)\b"
+)
+THE_TABLES = r"\baccording to the (?:tables?|figures|data|spreadsheet)\b"
 # Everyday words and what the texts say instead.
 GLOSSARY = {r"\bhost(ed|s)?\b": "hospitality extended to us by"}
 
 
+THE_HOST = r"the (?:country|Ally|nation|member) (?:that|which) (hosted (?:[\w'-]+ ){1,4}?summit)\b"
+
+
 def split(question: str) -> list[str]:
+    if match := re.search(THE_HOST, question, re.I):  # a question inside the question
+        question = f"Who {match[1]}? {question.replace(match[0], 'that country')}"
     parts = re.split(
-        rf"\?\s+|;\s+|,?\s+and\s+(?={QUESTION_WORD}\b)|,\s+(?={QUESTION_WORD}\b)", question.strip()
+        rf"\?\s+|(?<=[a-z%0-9])\.\s+(?=[A-Z])|;\s+|,?\s+and\s+(?={QUESTION_WORD}\b)"
+        rf"|,\s+(?={QUESTION_WORD}\b)",
+        question.strip(),
     )
     return [p.strip(" ?.,") for p in parts if len(p.split()) > 2] or [question]
 
@@ -93,7 +104,9 @@ def plan_with_rules(question: str) -> list[Step]:
     before = ""
     for part in split(question):
         documents = named_documents(part)
-        points_back = before and re.search(POINTS_BACK, part, re.I)
+        if years := re.findall(r"\b20\d\d\b", before):
+            part = re.sub(r"\b(in )?(that|the same) year\b", f"in {years[-1]}", part, flags=re.I)
+        points_back = re.search(rf"{POINTS_BACK}|\bhow many\b|{THE_TABLES}", part, re.I)
         if points_back and not figures.find_metric(part) and figures.find_metric(before):
             # "how many Allies met it in 2020": what "it" is stands in the part before
             part = f"{part}, {figures.label(figures.find_metric(before))}"
@@ -108,12 +121,23 @@ def plan_with_rules(question: str) -> list[Step]:
                     query = f"{query}, {formal}"
             earlier = steps[-1].documents if steps else ()
             for only in [(d,) for d in documents] or [earlier]:
+                if len(documents) > 1:  # "how do Lisbon and Wales differ on ...": ask each alone
+                    asked = "how much" if re.search(r"\bhow m", part, re.I) else "what"
+                    query = f"{_title(only[0])}: {asked} about {' '.join(topic(part))}"
                 steps.append(Step("documents", query, only, carried=not documents))
         before = part
     return steps[:MAX_STEPS]
 
 
+def _title(document: str) -> str:
+    return next(title for i, title, _ in _names() if i == document)
+
+
 def _is_about_figures(part: str, documents: tuple[str, ...]) -> bool:
+    if re.search(THE_TABLES, part, re.I):
+        return True
+    if documents and re.search(r"\baccording to\b", part, re.I):
+        return False
     if router().route(part) == "documents" or not figures.find_metric(part):
         return False
     # Outside the tables ("Austria in 2020") the figures tool says so. A question that names a
@@ -126,7 +150,8 @@ def topic(part: str) -> list[str]:
     for _, title, names in _names():
         part = re.sub(rf"\b(?:{names}|{re.escape(title)})\b", " ", part, flags=re.I)
     empty = (
-        r"(say|said|state|agree|decide|describe|mention|declar|communiqu|summit|concept|strateg)"
+        r"(say|said|state|agree|decide|descri|mention|declar|communiqu|summit|concept|strateg|view"
+        r"|differ|compar|between|accord|repeat|reaffirm|announc|kind|need|under|happen|much|many)"
     )
     words = re.findall(r"[^\W\d]\w+", part)
     skip = store.STOPWORDS | {"about", "where", "compare", "allies", "nato"}
@@ -152,6 +177,10 @@ def _figure_steps(part: str, documents: tuple[str, ...], before: list[Step]) -> 
         else:
             source = max(i for i, s in enumerate(before, 1) if s.tool == "documents")
         return [*steps, Step("figures", f"{part}, threshold #{source}%")]
+    if request.operation != "values" and len(request.years) > 1:  # one answer per year
+        without = re.sub(r",?\s*(and |in |from |to )*\b(19|20)\d\d\b", "", part)
+        parts = [f"{without} in {y}" for y in request.years]
+        return [step for p in parts for step in _figure_steps(p, (), before)]
     pairs = [(c, y) for c in request.countries for y in sorted(request.years)]
     if re.search(CHANGE, part, re.I) and len(pairs) == 2:
         label = figures.label(request.metric)

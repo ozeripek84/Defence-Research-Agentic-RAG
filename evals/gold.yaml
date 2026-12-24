@@ -1,5 +1,6 @@
-# 50 questions. Written after the planner, the grader and its threshold were fixed on dev.yaml, and
-# committed before the first run.
+# 48 questions. Written after the repairs that first.yaml led to, and committed before the first run.
+# The numbers in the README come from this file. The author of the questions also wrote the planner;
+# to limit that bias, most subjects come from a random draw of passages and table cells.
 #
 # tools     the tools that the question needs, in order
 # evidence  every line must be found; "|" separates passages that are equally good.
@@ -8,275 +9,393 @@
 #
 # Values were read from the spreadsheet with a separate script, not with the figures tool.
 
-# --- one document ----------------------------------------------------------------------------------
+# --- one document. Written from passages that a random draw picked -------------------------------
 - id: d1
   type: document
-  question: Which two languages count as the authentic text of the North Atlantic Treaty?
+  question: "How many personnel would take part in the exercise Trident Juncture 2015?"
   tools: [documents]
-  evidence: [treaty-1949/article-14]
-  facts: [English, French]
+  evidence:
+    - "wales-2014/69"
+  facts:
+    - '25[,.]?000'
 - id: d2
   type: document
-  question: What kind of decision is needed to invite a new member under the 1949 treaty?
+  question: "For how many years had the Kosovo Force been running when leaders met in Wales?"
   tools: [documents]
-  evidence: [treaty-1949/article-10]
-  facts: [unanimous]
+  evidence:
+    - "wales-2014/45"
+  facts:
+    - '\b15\b|fifteen'
 - id: d3
   type: document
-  question: How many battlegroups did Allies decide in Warsaw to place in the Baltic states and Poland?
+  question: "What does NATO offer the coalition against ISIL according to the Warsaw communiqué?"
   tools: [documents]
-  evidence: [warsaw-2016/40a]
-  facts: ['\bfour\b|\b4\b']
+  evidence:
+    - "warsaw-2016/96"
+  facts:
+    - 'AWACS'
 - id: d4
   type: document
-  question: What did the Readiness Initiative launched in Brussels in 2018 promise?
+  question: "On which date in 2016 did North Korea carry out the nuclear test that the Warsaw communiqué condemns?"
   tools: [documents]
-  evidence: [brussels-2018/14]
-  facts: ['\b30\b']
+  evidence:
+    - "warsaw-2016/67"
+  facts:
+    - '6 January'
 - id: d5
   type: document
-  question: How much money did Allies pledge for Ukraine for 2026?
+  question: "How many men and women were deployed on operations at the time of the Lisbon summit?"
   tools: [documents]
-  evidence: [ankara-2026/4]
-  facts: ['70 billion']
+  evidence:
+    - "lisbon-2010/3"
+  facts:
+    - '143[,.]?000'
 - id: d6
   type: document
-  question: Which new cyber centre was announced at the Washington summit?
+  question: "Which body is the main venue for consultation with Russia in a crisis under the Founding Act?"
   tools: [documents]
-  evidence: [washington-2024/7c]
-  facts: ['Integrated Cyber Defence Cent']
+  evidence:
+    - "founding-act-1997/ii-mechanism-for-consultation-and-cooperation-the-nato-russia-permanent-joint-councilb"
+  facts:
+    - 'Permanent Joint Council'
 - id: d7
   type: document
-  question: Which countries were invited to join the Alliance in Madrid?
+  question: "What is NATO 2030?"
   tools: [documents]
-  evidence: [madrid-2022/18]
-  facts: [Finland, Sweden]
+  evidence:
+    - "brussels-2021/5|brussels-2021/7"
+  facts:
+    - 'transatlantic agenda'
 - id: d8
   type: document
-  question: What is the NATO-Ukraine Council?
+  question: "Could an attack in space lead to Article 5 being invoked, according to the Vilnius communiqué?"
   tools: [documents]
-  evidence: [vilnius-2023/12]
-  facts: ['joint body']
+  evidence:
+    - "vilnius-2023/67b"
+  facts:
+    - 'armed attack'
 - id: d9
   type: document
-  question: In which declaration was space declared an operational domain?
+  question: "Which anniversary did Allies celebrate at the Washington summit?"
   tools: [documents]
-  evidence: [london-2019/6]
-  facts: [London]
+  evidence:
+    - "washington-2024/1a"
+  facts:
+    - '75th'
 - id: d10
   type: document
-  question: What are the three core tasks in the 2010 Strategic Concept?
+  question: "Which EU operation in the Central Mediterranean did NATO offer to support?"
   tools: [documents]
-  evidence: [concept-2010/4a, concept-2010/4b]
-  facts: ['collective defence', 'crisis management', 'cooperative security']
+  evidence:
+    - "warsaw-2016/93"
+  facts:
+    - 'Sophia'
 - id: d11
   type: document
-  question: How does the 2022 Strategic Concept describe the People's Republic of China?
+  question: "What did the Brussels declaration of 2018 say about drones?"
   tools: [documents]
-  evidence: [concept-2022/13]
-  facts: ['challenge']
+  evidence:
+    - "brussels-2018/19b"
+  facts:
+    - 'unmanned aerial'
 - id: d12
   type: document
-  question: Where is the Regional Hub for the South?
+  question: "At which conference did the Libyan parties commit to elections?"
   tools: [documents]
-  evidence: [brussels-2018/55a|brussels-2021/74a]
-  facts: [Naples]
+  evidence:
+    - "brussels-2018/58"
+  facts:
+    - 'Paris'
 - id: d13
   type: document
-  question: In which year will the spending plan agreed in The Hague be reviewed?
+  question: "What was decided about Georgia in Bucharest in 2008?"
   tools: [documents]
-  evidence: [hague-2025/3]
-  facts: ['2029']
+  evidence:
+    - "concept-2010/35a|lisbon-2010/9b|lisbon-2010/14|lisbon-2010/21a|chicago-2012/26|chicago-2012/29|wales-2014/93a|wales-2014/96|warsaw-2016/111|warsaw-2016/114a|brussels-2018/65a|brussels-2021/68a|vilnius-2023/80b"
+  facts:
+    - 'become (a )?member'
 - id: d14
   type: document
-  question: What sum did the Washington summit set as minimum funding for Ukraine within a year?
+  question: "How does NATO want to cut its greenhouse gas emissions?"
   tools: [documents]
   evidence:
-    - washington-2024/15b|washington-2024/pledge-of-long-term-security-assistance-for-ukraine-2
-  facts: ['40 billion']
+    - "brussels-2021/6d|brussels-2021/58b|madrid-2022/12|vilnius-2023/69a"
+  facts:
+    - 'greenhouse gas'
 
-# --- tables ----------------------------------------------------------------------------------------
+# --- tables. Seven of the ten come from cells that a random draw picked --------------------------
 - id: f1
   type: figures
-  question: What percentage of GDP did Spain put into defence in 2024?
+  question: "How much did Norway spend on defence in 2023 in its own currency?"
   tools: [figures]
-  evidence: [share_of_gdp/Spain/2024]
-  facts: ['1\.42']
+  evidence:
+    - "national_currency/Norway/2023"
+  facts:
+    - '92[,.]951'
 - id: f2
   type: figures
-  question: How many soldiers did Germany have in 2023?
+  question: "What did Bulgaria spend on defence per inhabitant in 2022?"
   tools: [figures]
-  evidence: [personnel/Germany/2023]
-  facts: ['181[.,]7']
+  evidence:
+    - "spending_per_capita/Bulgaria/2022"
+  facts:
+    - '\b216\b'
 - id: f3
   type: figures
-  question: Which Allies spent less than 20% of their defence budget on equipment in 2025?
+  question: "How large was the share of infrastructure in Norwegian defence spending in 2015?"
   tools: [figures]
-  evidence: ['equipment_share/*/2025']
-  facts: [Albania, Belgium, Portugal]
+  evidence:
+    - "infrastructure_share/Norway/2015"
+  facts:
+    - '\b5\.30?\b'
 - id: f4
   type: figures
-  question: How much did the Netherlands spend on defence in US dollars in 2021?
+  question: "By what percentage did Bulgaria's defence spending change in real terms in 2023?"
   tools: [figures]
-  evidence: [usd_current/Netherlands/2021]
-  facts: ['13[,.]?9(16)?']
+  evidence:
+    - "real_change/Bulgaria/2023"
+  facts:
+    - '24\.81'
 - id: f5
   type: figures
-  question: Which member country spent the smallest share of GDP on defence in 2025?
+  question: "What part of Spain's defence budget went to personnel in 2019?"
   tools: [figures]
-  evidence: ['share_of_gdp/*/2025']
-  facts: [Albania]
+  evidence:
+    - "personnel_share/Spain/2019"
+  facts:
+    - '61\.86'
 - id: f6
   type: figures
-  question: What was Norway's defence spending per person in 2022?
+  question: "How many people served in Albania's armed forces in 2024?"
   tools: [figures]
-  evidence: [spending_per_capita/Norway/2022]
-  facts: ['1,?401']
+  evidence:
+    - "personnel/Albania/2024"
+  facts:
+    - '\b7(\.0)? thousand|7[,.]000'
 - id: f7
   type: figures
-  question: By how many percentage points did Germany's defence share of GDP rise from 2014 to 2024?
-  tools: [figures, figures, calculator]
-  evidence: [share_of_gdp/Germany/2014, share_of_gdp/Germany/2024]
-  facts: ['0\.84']
+  question: "What was Sweden's GDP per person in 2020?"
+  tools: [figures]
+  evidence:
+    - "gdp_per_capita/Sweden/2020"
+  facts:
+    - '57[.,]9'
 - id: f8
   type: figures
-  question: Did Poland or Lithuania spend the larger share of GDP on defence in 2023?
+  question: "Which Ally had the lowest equipment share in 2021?"
   tools: [figures]
-  evidence: [share_of_gdp/Poland/2023, share_of_gdp/Lithuania/2023]
-  facts: ['Poland', '3\.26']
+  evidence:
+    - "equipment_share/*/2021"
+  facts:
+    - 'Bulgaria'
 - id: f9
   type: figures
-  question: How much more of its GDP did Latvia spend on defence than Slovenia in 2025?
-  tools: [figures, figures, calculator]
-  evidence: [share_of_gdp/Latvia/2025, share_of_gdp/Slovenia/2025]
-  facts: ['2\.10?\b']
+  question: "How many Allies spent at least 3% of GDP on defence in 2025?"
+  tools: [figures]
+  evidence:
+    - "share_of_gdp/*/2025"
+  facts:
+    - '\b7\b|\bseven\b'
 - id: f10
   type: figures
-  question: What was the average share of GDP that Allies spent on defence in 2017?
-  tools: [figures]
-  evidence: ['share_of_gdp/*/2017']
-  facts: ['1\.46']
+  question: "By how many percentage points did Denmark's share of GDP for defence rise between 2020 and 2025?"
+  tools: [figures, figures, calculator]
+  evidence:
+    - "share_of_gdp/Denmark/2020"
+    - "share_of_gdp/Denmark/2025"
+  facts:
+    - '1\.90?\b'
 
-# --- two sources -----------------------------------------------------------------------------------
+# --- two sources ---------------------------------------------------------------------------------
 - id: t1
   type: two_source
-  question: What share of GDP for core defence did Allies agree in The Hague, and how many of them were already there in 2025?
+  question: "Which countries were to host Trident Juncture 2015, and what share of GDP did Portugal spend on defence in 2015?"
   tools: [documents, figures]
-  evidence: [hague-2025/3, 'share_of_gdp/*/2025']
-  facts: ['3\.5\s?%', '\b4\b|\bfour\b']
+  evidence:
+    - "wales-2014/69"
+    - "share_of_gdp/Portugal/2015"
+  facts:
+    - 'Spain'
+    - 'Italy'
+    - '1\.33'
 - id: t2
   type: two_source
-  question: Who hosted the Warsaw summit, and how many military personnel did that country have in 2016?
+  question: "Who hosted the Lisbon summit, and how much did that country spend on defence in US dollars in 2014?"
   tools: [documents, figures]
-  evidence: [warsaw-2016/139, personnel/Poland/2016]
-  facts: [Poland, '101[.,]6']
+  evidence:
+    - "lisbon-2010/54"
+    - "usd_current/Portugal/2014"
+  facts:
+    - 'Portugal'
+    - '3[,.]?007'
 - id: t3
   type: two_source
-  question: What did Allies decide about Finland and Sweden in Madrid, and what did Finland spend on defence as a share of GDP in 2023?
-  tools: [documents, figures]
-  evidence: [madrid-2022/18, share_of_gdp/Finland/2023]
-  facts: ['invit', '2\.12']
-- id: t4
-  type: two_source
-  question: Which guideline for equipment did Allies repeat in Vilnius, and how many met it in 2023?
-  tools: [documents, figures]
-  evidence: [vilnius-2023/28, 'equipment_share/*/2023']
-  facts: ['20\s?%', '\b24\b']
-- id: t5
-  type: two_source
-  question: How many Allies met the 2% guideline according to the Warsaw communiqué, and how many according to the tables for 2016?
-  tools: [documents, figures]
-  evidence: [warsaw-2016/34, 'share_of_gdp/*/2016']
-  facts: ['\bfive\b|\b5\b', '\b4\b|\bfour\b']
-- id: t6
-  type: two_source
-  question: Did the country that hosted the Vilnius summit spend at least 2% of its GDP on defence in 2023?
-  tools: [documents, figures]
-  evidence: [vilnius-2023/90, share_of_gdp/Lithuania/2023]
-  facts: [Lithuania, '2\.69|\byes\b']
-- id: t7
-  type: two_source
-  question: How does the view of China differ between the London Declaration and the 2022 Strategic Concept?
-  tools: [documents, documents]
-  evidence: [london-2019/6, concept-2022/13]
-  facts: ['opportunit', 'challenge']
-- id: t8
-  type: two_source
-  question: What did the Wales and Vilnius summits say about defence spending as a share of GDP?
-  tools: [documents, documents]
-  evidence: [wales-2014/14a|wales-2014/14b, vilnius-2023/27]
-  facts: ['2\s?%']
-- id: t9
-  type: two_source
-  question: How much did Allies promise Ukraine at the Washington summit and at the Ankara summit?
+  question: "What do the Warsaw communiqué and the Brussels communiqué of 2021 demand from North Korea?"
   tools: [documents, documents]
   evidence:
-    - washington-2024/15b|washington-2024/pledge-of-long-term-security-assistance-for-ukraine-2
-    - ankara-2026/4
-  facts: ['40 billion', '70 billion']
+    - "warsaw-2016/67"
+    - "brussels-2021/51"
+  facts:
+    - 'irreversible'
+    - 'negotiations|denuclearisation|Non-Proliferation|NPT'
+- id: t4
+  type: two_source
+  question: "How did the 2010 Strategic Concept and the Madrid declaration describe climate change?"
+  tools: [documents, documents]
+  evidence:
+    - "concept-2010/15"
+    - "madrid-2022/12"
+  facts:
+    - 'resource constraints|further shape'
+    - 'multiplier|defining challenge'
+- id: t5
+  type: two_source
+  question: "What does the Vilnius communiqué say about Georgia's membership, and what share of GDP did Lithuania spend on defence that year?"
+  tools: [documents, figures]
+  evidence:
+    - "vilnius-2023/80a|vilnius-2023/80b"
+    - "share_of_gdp/Lithuania/2023"
+  facts:
+    - 'member'
+    - '2\.69'
+- id: t6
+  type: two_source
+  question: "What did Allies say about Russia in Wales, and what does the 2022 Strategic Concept say about it?"
+  tools: [documents, documents]
+  evidence:
+    - "wales-2014/1|wales-2014/16|wales-2014/17|wales-2014/18|wales-2014/19|wales-2014/20|wales-2014/21|wales-2014/22|wales-2014/23|wales-2014/24|wales-2014/26|wales-2014/30"
+    - "concept-2022/8"
+  facts:
+    - 'aggressi|annexation|illegal'
+    - 'significant and direct threat'
+- id: t7
+  type: two_source
+  question: "Which guideline did the Defence Investment Pledge set for defence spending, and which Allies were below it in 2025?"
+  tools: [documents, figures]
+  evidence:
+    - "wales-2014/14a|wales-2014/14b|london-2019/2|brussels-2021/35a|vilnius-2023/27"
+    - "share_of_gdp/*/2025"
+  facts:
+    - '2\s?%'
+    - 'Albania'
+    - 'Czechia'
+    - 'Slovenia'
+- id: t8
+  type: two_source
+  question: "The Hague declaration asks for 3.5% of GDP for core defence. Which Allies were at or above that in 2026?"
+  tools: [documents, figures]
+  evidence:
+    - "hague-2025/3"
+    - "share_of_gdp/*/2026"
+  facts:
+    - 'Estonia'
+    - 'Greece'
+    - 'Latvia'
+    - 'Lithuania'
+    - 'Poland'
+- id: t9
+  type: two_source
+  question: "Which country was invited in Warsaw to become the 29th member, and what share of GDP did it spend on defence in 2018?"
+  tools: [documents, figures]
+  evidence:
+    - "warsaw-2016/1"
+    - "share_of_gdp/Montenegro/2018"
+  facts:
+    - 'Montenegro'
+    - '1\.39'
 - id: t10
   type: two_source
-  question: What does Article 3 of the treaty ask of the Parties, and how much of its GDP did Canada spend on defence in 2024?
+  question: "How much money did Allies pledge for Ukraine in Ankara, and how much did the United Kingdom spend on defence in US dollars in 2025?"
   tools: [documents, figures]
-  evidence: [treaty-1949/article-3, share_of_gdp/Canada/2024]
-  facts: ['resist', '1\.41']
+  evidence:
+    - "ankara-2026/4"
+    - "usd_current/United Kingdom/2025"
+  facts:
+    - '70 billion'
+    - '92[,.]?921'
 - id: t11
   type: two_source
-  question: Which four countries received battlegroups after the Warsaw summit, and which of them spent the largest share of GDP on defence in 2016?
+  question: "What did the Ankara summit say about Iran, and what share of GDP did Türkiye spend on defence in 2026?"
   tools: [documents, figures]
-  evidence: [warsaw-2016/40a, share_of_gdp/Estonia/2016]
-  facts: [Estonia, Latvia, Lithuania, Poland, '2\.03']
+  evidence:
+    - "ankara-2026/5"
+    - "share_of_gdp/Türkiye/2026"
+  facts:
+    - 'nuclear weapon|Hormuz'
+    - '2\.85'
 - id: t12
   type: two_source
-  question: What did the Brussels summit of 2021 say about North Macedonia, and what share of GDP did North Macedonia spend on defence in 2021?
+  question: "Which two countries were invited in Madrid, and how many soldiers did Sweden have in 2024?"
   tools: [documents, figures]
-  evidence: [brussels-2021/66a, share_of_gdp/North Macedonia/2021]
-  facts: ['accession', '1\.45']
+  evidence:
+    - "madrid-2022/18"
+    - "personnel/Sweden/2024"
+  facts:
+    - 'Finland'
+    - 'Sweden'
+    - '23[.,]9'
 - id: t13
   type: two_source
-  question: The Wales summit set a 2% guideline. How many Allies met it in 2014, and how many met it in 2024?
-  tools: [documents, figures, figures]
-  evidence: [wales-2014/14a|wales-2014/14b, 'share_of_gdp/*/2014', 'share_of_gdp/*/2024']
-  facts: ['\b3\b|\bthree\b', '\b17\b']
+  question: "What do the Lisbon and Chicago declarations say about missile defence?"
+  tools: [documents, documents]
+  evidence:
+    - "lisbon-2010/2b|lisbon-2010/36|lisbon-2010/37|lisbon-2010/38"
+    - "chicago-2012/58|chicago-2012/59|chicago-2012/60a|chicago-2012/60b|chicago-2012/62a"
+  facts:
+    - 'missile defence'
 - id: t14
   type: two_source
-  question: Which spending goal for 2035 did Allies set in The Hague, and which countries were already at 5% of GDP or more in 2026?
-  tools: [documents, figures]
-  evidence: [hague-2025/2, 'share_of_gdp/*/2026']
-  facts: ['5\s?%', Estonia, Lithuania]
-- id: t15
-  type: two_source
-  question: How do the 2010 and the 2022 strategic concepts describe the threat of terrorism?
-  tools: [documents, documents]
-  evidence: [concept-2010/10, concept-2022/10]
-  facts: ['direct threat', 'asymmetric']
-- id: t16
-  type: two_source
-  question: By how much did defence spending of European Allies and Canada grow in 2024 according to the Washington declaration, and what share of GDP did European Allies and Canada reach that year?
-  tools: [documents, figures]
-  evidence: [washington-2024/6, share_of_gdp/NATO Europe and Canada/2024]
-  facts: ['18\s?%', '1\.96']
+  question: "What did the Wales summit agree on defence spending, and what was the average share of GDP among Allies in 2014 and in 2024?"
+  tools: [documents, figures, figures]
+  evidence:
+    - "wales-2014/14a|wales-2014/14b"
+    - "share_of_gdp/*/2014"
+    - "share_of_gdp/*/2024"
+  facts:
+    - '2\s?%'
+    - '1\.38'
+    - '2\.11'
 
-# --- no answer in the sources ------------------------------------------------------------------------
-- {id: u1, type: unanswerable, question: "How many fighter jets does Italy operate?"}
-- {id: u2, type: unanswerable, question: "What does the Vilnius communiqué say about the war in Gaza?"}
-- {id: u3, type: unanswerable, question: "What share of GDP did Ireland spend on defence in 2021?"}
-- {id: u4, type: unanswerable, question: "What share of GDP did France spend on defence in 2035?"}
-- {id: u5, type: unanswerable, question: "Who was Secretary General when the Wales declaration was adopted?"}
-- {id: u6, type: unanswerable, question: "What does the treaty of 1949 say about nuclear weapons?"}
-- {id: u7, type: unanswerable, question: "What did the London Declaration say about climate change?"}
-- {id: u8, type: unanswerable, question: "Which Ally bought the most tanks in 2022?"}
+# --- no answer in the sources --------------------------------------------------------------------
+- id: u1
+  type: unanswerable
+  question: "How many aircraft carriers does France have?"
+- id: u2
+  type: unanswerable
+  question: "What does the Warsaw communiqué say about the COVID-19 pandemic?"
+- id: u3
+  type: unanswerable
+  question: "How much did Japan spend on defence in 2022?"
+- id: u4
+  type: unanswerable
+  question: "What was the defence budget of Poland in 2005?"
+- id: u5
+  type: unanswerable
+  question: "What does the Hague declaration say about China?"
+- id: u6
+  type: unanswerable
+  question: "Who is the current Supreme Allied Commander Europe?"
+- id: u7
+  type: unanswerable
+  question: "What did the Washington Treaty decide about space?"
+- id: u8
+  type: unanswerable
+  question: "Which Ally has the largest navy?"
 
-# --- one half has an answer --------------------------------------------------------------------------
+# --- one half has an answer ----------------------------------------------------------------------
 - id: p1
   type: half
-  question: What does Article 4 of the treaty say, and what share of GDP did Switzerland spend on defence in 2022?
-  tools: [documents, figures]
-  evidence: [treaty-1949/article-4]
-  facts: ['consult']
+  question: "What does Article 5 of the treaty say, and how many submarines does Norway have?"
+  tools: [documents, documents]
+  evidence:
+    - "treaty-1949/article-5"
+  facts:
+    - 'attack against them all'
 - id: p2
   type: half
-  question: What share of GDP did Greece spend on defence in 2021, and what does the Lisbon declaration say about drones?
+  question: "What share of GDP did Italy spend on defence in 2022, and what did the Chicago declaration say about quantum computers?"
   tools: [figures, documents]
-  evidence: [share_of_gdp/Greece/2021]
-  facts: ['3\.66']
+  evidence:
+    - "share_of_gdp/Italy/2022"
+  facts:
+    - '1\.50?\b'

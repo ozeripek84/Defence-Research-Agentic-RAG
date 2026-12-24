@@ -34,7 +34,8 @@ METRIC_PATTERNS = [
     ("gdp_per_capita", r"GDP per (capita|person|head)"),
     ("spending_per_capita", r"per (capita|person|head|inhabitant)"),
     ("real_change", r"real (change|growth|increase)|in real terms|annual change"),
-    ("share_of_gdp", r"(share|percent\w*|%|part) of (its |their |the |national )*GDP|GDP share"),
+    ("share_of_gdp", r"(share|percent\w*|%|part) of GDP|of (its|their|the|national) GDP"),
+    ("share_of_gdp", r"GDP share|share of (its|their|the)? ?(economy|national income)"),
     ("share_of_gdp", r"guideline|spending (target|pledge|commitment)"),
     ("gdp_current", r"\bGDP\b"),
     ("national_currency", r"national currency|own currency"),
@@ -42,7 +43,8 @@ METRIC_PATTERNS = [
     ("share_of_gdp", r"\d\s?(%|per ?cent)"),
     ("usd_current", r"spen[dt]|expenditure|dollars|budget"),
 ]  # fmt: skip
-KEYWORDS = {"share_of_gdp": "GDP", "equipment_share": "equipment"}
+# What a sentence with the guideline for a metric says.
+KEYWORDS = {"share_of_gdp": "GDP|Gross Domestic Product", "equipment_share": "equipment"}
 
 NUMBER = r"(#\d|\d+(?:\.\d+)?)"
 AT_LEAST = r"at least|or more|minimum|reach|met\b|meet|achiev|fulfil"
@@ -94,12 +96,15 @@ def label(metric: str) -> str:
 
 def find_countries(text: str) -> list[str]:
     found = {}
-    for country in _countries():
+    # Totals first: "European Allies and Canada" is one group and does not name Canada.
+    for country in sorted(_countries(), key=lambda c: c not in TOTALS):
         pattern = rf"\b{re.escape(country)}\b"
         if country in ALIASES:
             pattern += f"|{ALIASES[country]}"
         if match := re.search(pattern, text):
             found[country] = match.start()
+            if country in TOTALS:
+                text = re.sub(pattern, lambda m: " " * len(m[0]), text)
     return sorted(found, key=found.get)
 
 
@@ -116,11 +121,17 @@ def parse(question: str) -> Request:
 
     group = re.search(r"\b(allies|ally|countries|country|members?|nations?|who)\b", question, re.I)
     compare, threshold = "", None
-    if group or countries:
+    counting = not countries and not metric.startswith("personnel")
+    counting = counting and re.search(
+        r"how many(?! (percentage|points|dollars|US|million|billion))", question, re.I
+    )
+    if group or countries or counting:
         for sign, words in (("<", BELOW), (">", ABOVE), (">=", AT_LEAST)):
             if re.search(words, question, re.I):
                 compare = sign
                 break
+    if counting:
+        compare = compare or ">="
     if compare:
         numbers = re.findall(
             rf"{NUMBER}\s?(?:%|per ?cent)?", re.sub(r"\b(19|20)\d\d\b", "", question)
@@ -130,22 +141,22 @@ def parse(question: str) -> Request:
             compare = ">="
 
     operation = "values"
-    if re.search(r"how many (of the )?(\w+ )?(allies|countries|members|nations)", question, re.I):
+    several = len(countries) != 1  # none named: all Allies; two or more: among these
+    if counting:
         operation = "count"
-    elif re.search(r"\b(highest|most|largest|biggest|top)\b", question, re.I) and not countries:
+    elif re.search(r"\b(highest|most|largest|biggest|top)\b", question, re.I) and several:
         operation = "highest"
-    elif (
-        re.search(r"\b(lowest|least|smallest)\b", question, re.I) and not countries and not compare
-    ):
+    elif re.search(r"\b(lowest|least|smallest)\b", question, re.I) and several and not compare:
         operation = "lowest"
     elif re.search(r"\b(average|mean)\b", question, re.I) and not countries:
         operation = "average"
     elif compare and not countries:
         operation = "list"
+    yes_or_no = re.match(r"\W*(did|does|do|was|were|is|are|has|have)\b", question, re.I)
+    if operation == "values" and threshold is None and not yes_or_no:
+        compare = ""  # "what share did Spain reach" asks for the value, not for a comparison
     if operation == "values" and not countries:
         raise NoData("no Ally from the tables is named in the question")
-    if operation in ("count", "list") and not compare:
-        raise NoData("it is not clear what to count")
     return Request(metric, countries, years or [last_year()], operation, compare, threshold)
 
 
@@ -178,6 +189,7 @@ def run(request: Request) -> Result:
         if not rows:
             raise NoData(f"the tables have no figures for {request.years[0]}")
     used = [(request.metric, *r[:3]) for r in rows]
+    group = "countries" if request.countries else "Allies"
 
     def show(value: float) -> str:
         return f"{value:,.2f}%" if unit == "%" else f"{value:,.10g} {unit}"
@@ -216,7 +228,7 @@ def run(request: Request) -> Result:
         text = f"unweighted average of {len(rows)} Allies in {year}: {show(round(mean, 2))}"
         return Result(request, f"{label}: {text}", round(mean, 2), used)
     best = (max if request.operation == "highest" else min)(rows, key=lambda r: r[2])
-    text = f"{request.operation} of {len(rows)} Allies in {year}: {best[0]}, {show(best[2])}"
+    text = f"{request.operation} of {len(rows)} {group} in {year}: {best[0]}, {show(best[2])}"
     return Result(request, f"{label}: {text}", best[2], used)
 
 

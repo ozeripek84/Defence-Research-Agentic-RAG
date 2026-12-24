@@ -55,31 +55,38 @@ def is_instruction(text: str) -> bool:
 
 
 def percent_in(e: Evidence, keyword: str) -> float | None:
-    """The percentage in the retrieved sentence that is about the keyword (GDP or equipment)."""
+    """The percentage in the first retrieved sentence that is about the keyword."""
     for hit in e.hits:
         for sentence in sentences(hit.passage.text):
             match = re.search(r"(\d+(?:\.\d+)?)\s?%", sentence)
-            if match and keyword.casefold() in sentence.casefold():
+            if match and re.search(keyword, sentence, re.I):
                 e.used.append((hit, sentence))
                 return float(match[1])
     return None
 
 
-def ranked_sentences(query: str, hits: list[Hit]) -> list[tuple[Hit, str]]:
+def ranked_sentences(query: str, topic: str, hits: list[Hit]) -> list[tuple[Hit, str]]:
     """Sentences of the best passages, the one that answers the query best first."""
     pool = [(h, s) for h in hits[:3] for s in sentences(h.passage.text) if len(s.split()) > 4]
-    grades = [float(store.grader().run(query, s)[0]) for _, s in pool]
+    number_wanted = re.search(
+        r"\bhow (much|many)\b|\bwhat (sum|share|percent)|\byear\b", query, re.I
+    )
+    grades = []
+    for hit, sentence in pool:
+        grade = sum(float(store.grader().run(q, sentence)[0]) for q in (query, topic or query))
+        has_number = bool(numbers(sentence)) or any(w in sentence.split() for w in WORDS)
+        grades.append(grade + hit.grade + (5 if number_wanted and has_number else 0))
     return [pool[i] for i in np.argsort(grades)[::-1]]
 
 
-def country_in(e: Evidence) -> str | None:
-    """The country in the best sentence that names exactly one."""
-    for hit, sentence in ranked_sentences(e.query, e.hits):
+def countries_in(e: Evidence, topic: str, several: bool) -> list[str]:
+    """The country, or the countries, in the best sentence that names one (or more than one)."""
+    for hit, sentence in ranked_sentences(e.query, topic, e.hits):
         named = figures.find_countries(sentence)
-        if len(named) == 1:
+        if len(named) > 1 if several else len(named) == 1:
             e.used.append((hit, sentence))
-            return named[0]
-    return None
+            return named
+    return []
 
 
 def problems(answer: str, evidence: list[Evidence]) -> list[str]:

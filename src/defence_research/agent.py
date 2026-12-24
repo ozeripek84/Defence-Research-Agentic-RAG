@@ -257,14 +257,30 @@ class Agent:
         search = self.search or store.store().search
         # A document that the question names stays fixed; one carried over is dropped if it fails.
         only = None if step.carried and state["attempt"] > 1 else list(step.documents)
+        if exact := self._named_passage(step):  # "Article 5": no search needed
+            return self._quoted(number, query, exact)
         hits = self._best(step.query, search(query, only, k=store.CANDIDATES))
         if self.web and not checks.relevant(hits) and state["attempt"] >= self.limits.attempts:
             self.meter.before("tool_calls")
             hits = self._best(step.query, [Hit(p, 0.0) for p in self.web(step.query)])
         if not checks.relevant(hits):
             return Evidence(number, "documents", query, False, note="no passage is close enough")
-        quoted = "\n".join(f"{h.passage.title}, {h.passage.ref}: {h.passage.text}" for h in hits)
-        return Evidence(number, "documents", query, True, quoted, hits=hits)
+        # A long paragraph is stored in parts. The best passage brings its other parts along.
+        best, known = hits[0], {h.passage.id for h in hits}
+        parts = store.store().whole(best.passage.document, best.passage.ref)
+        rest = [Hit(p, 0.0, best.grade) for p in parts if p.id not in known]
+        return self._quoted(number, query, hits + rest[:2])
+
+    def _quoted(self, number: int, query: str, hits: list[Hit]) -> Evidence:
+        text = "\n".join(f"{h.passage.title}, {h.passage.ref}: {h.passage.text}" for h in hits)
+        return Evidence(number, "documents", query, True, text, hits=hits)
+
+    def _named_passage(self, step: Step) -> list[Hit]:
+        ref = re.search(r"\b(Article|paragraph) \d+\b", step.query)
+        if not ref or len(step.documents) != 1 or self.search:
+            return []
+        parts = store.store().whole(step.documents[0], ref[0])
+        return store.grade(step.query, "", [Hit(p, 1.0) for p in parts])
 
     def _best(self, query: str, hits: list[Hit]) -> list[Hit]:
         hits = [h for h in hits if not checks.is_instruction(h.passage.text)]
@@ -272,11 +288,12 @@ class Agent:
 
     def _figures(self, number: int, step: Step, query: str, state: State) -> Evidence:
         if match := re.search(r"#(\d)(?!%)", query):  # "#1": the country that step 1 found
-            before = next((e for e in state["evidence"] if e.step == int(match[1])), None)
-            name = checks.country_in(before) if before else None
-            if name is None:
+            before = next(e for e in state["evidence"] if e.step == int(match[1]))
+            topic = " ".join(planner.topic(before.query))
+            names = checks.countries_in(before, topic, several="which of" in query.casefold())
+            if not names:
                 raise figures.NoData(f"step {match[1]} found no country")
-            query = query.replace(match[0], name)
+            query = query.replace(match[0], ", ".join(names))
         request = figures.parse(query)
         if isinstance(request.threshold, str):  # "#1": the number that an earlier step found
             source = int(request.threshold[1:])
@@ -307,7 +324,8 @@ def compose(e: Evidence) -> str:
     """The evidence as an answer, word for word."""
     if e.tool != "documents":
         return f"{e.text} [{e.step}]"
-    chosen = [*e.used, *checks.ranked_sentences(e.query, e.hits)]
+    topic = " ".join(planner.topic(e.query))
+    chosen = [*e.used, *checks.ranked_sentences(e.query, topic, e.hits)]
     chosen = [c for i, c in enumerate(chosen) if c[1] not in {s for _, s in chosen[:i]}][:2]
     quotes = " ".join(f"“{s}” ({h.passage.title}, {h.passage.ref})" for h, s in chosen)
     return f"{quotes} [{e.step}]"
