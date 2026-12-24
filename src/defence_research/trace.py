@@ -34,7 +34,7 @@ def mermaid(question: str, trace: list[dict]) -> str:
     """The trace as a Mermaid flowchart."""
 
     def box(text: str, limit: int = 130) -> str:
-        text = text.replace('"', "'").replace("#", "step ")
+        text = re.sub(r"#(\d+)", r"[result of step \1]", text.replace('"', "'"))
         return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " …"
 
     lines = ["flowchart TD", f'  q(["{box(question, 200)}"])']

@@ -1,0 +1,17 @@
+{
+ "agent": {
+  "median": 3.0,
+  "median_two_sources": 4.1,
+  "max": 17.4
+ },
+ "agent-model": {
+  "median": 3.9,
+  "median_two_sources": 8.0,
+  "max": 25.3
+ },
+ "baseline-model": {
+  "median": 8.0,
+  "median_two_sources": 12.5,
+  "max": 39.7
+ }
+}

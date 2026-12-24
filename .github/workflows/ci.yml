@@ -12,7 +12,10 @@ jobs:
         with:
           path: models
           key: models-${{ hashFiles('src/defence_research/store.py') }}
+      - name: No downloaded text in the repository
+        run: test "$(git ls-files data | xargs)" = "data/router_examples.yaml data/sources.yaml"
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - run: uv run python evals/readme_tables.py --check

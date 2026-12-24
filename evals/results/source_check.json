@@ -1,0 +1,13 @@
+{
+ "questions": 98,
+ "figures_checked": 60,
+ "different_from_spreadsheet": [],
+ "database_before": {
+  "rows": 5909,
+  "sha256": "90ac13674f653c59"
+ },
+ "database_after": {
+  "rows": 5909,
+  "sha256": "90ac13674f653c59"
+ }
+}

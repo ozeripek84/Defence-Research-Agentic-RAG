@@ -7,5 +7,5 @@ models/
 data/raw/
 data/*.jsonl
 data/*.sqlite
-data/index/
+data/index*/
 runs/

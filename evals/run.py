@@ -215,6 +215,7 @@ def summarise(questions: list[dict], rows: list[dict], runs: int) -> dict:
 
 def run(name: str, questions: list[dict], runs: int | None = None) -> dict:
     label, default_runs, make = SYSTEMS[name]
+    planner.router.cache_clear()  # a control may have changed it
     system, runs = make(), runs or default_runs
     ask = ask_baseline if name.startswith("baseline") else ask_agent
     ask(questions[0], system, 0)  # load the models before the clock starts
