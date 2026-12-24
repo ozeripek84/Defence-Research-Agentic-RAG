@@ -1,0 +1,48 @@
+# English example lines that train the router (documents or figures). Written for this file; none of
+# them is part of the evaluation.
+documents:
+  - What does the treaty say about armed attack?
+  - Which three core tasks are named in the strategic concept?
+  - What did the leaders decide about cyber defence?
+  - How is terrorism described in the declaration?
+  - Which partner countries are mentioned in the communiqué?
+  - Who may be invited to join under the open door policy?
+  - What was agreed on ballistic missile defence?
+  - What do Allies say about China?
+  - What role does the declaration give to women, peace and security?
+  - Where will the next summit take place?
+  - What did Allies promise on resilience and civil preparedness?
+  - Which mission in Afghanistan did the declaration announce?
+  - What is the commitment on defence spending in the declaration?
+  - What share of defence budgets should go to equipment according to the pledge?
+  - How long does the plan give Allies to reach the goal?
+  - Who opened the summit and who hosted it?
+  - What support does the declaration promise to Ukraine?
+  - What is the readiness action plan?
+  - Which languages are the authentic texts of the treaty?
+  - What does the document say about arms control and disarmament?
+  - What was decided about the size of the response force?
+  - How many ships or brigades were offered according to the communiqué?
+  - By when must the target set at the summit be reached?
+  - What did the summit agree about climate change?
+figures:
+  - What share of GDP did Italy spend on defence in 2019?
+  - How many Allies spent at least 2% of GDP on defence in 2020?
+  - Which country had the largest defence budget in 2021?
+  - Defence expenditure of Norway in US dollars in 2018
+  - How many military personnel did Greece have in 2017?
+  - Which Allies were below 20% for equipment in 2022?
+  - What was the GDP per capita of Portugal in 2023?
+  - By how much did Canada's defence expenditure change in real terms in 2016?
+  - Average share of GDP spent on defence in 2015
+  - how many of them meet the target in the latest figures
+  - did Spain reach it in 2024
+  - which Ally spent the least per person in 2020
+  - What percentage of its defence spending went to equipment in Denmark in 2019?
+  - was Croatia above the guideline in 2021
+  - What did the whole Alliance spend on defence in 2022?
+  - Difference between the GDP shares of Latvia and Estonia in 2023
+  - How large was the French defence budget in euros in 2020?
+  - How many troops did Romania have in 2021?
+  - Infrastructure share of defence expenditure, Lithuania, 2022
+  - How much did Albania spend per inhabitant on defence in 2018?

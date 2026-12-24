@@ -1,0 +1,29 @@
+# Invented texts and figures about countries that do not exist. For the tests only.
+base: https://example.org/
+documents:
+  - {id: north-2020, title: Northport Declaration, date: 2020-06-01, path: north, names: 'northport'}
+  - {id: south-2022, title: Southbay Declaration, date: 2022-06-01, path: south, names: 'southbay'}
+figures:
+  id: figures-2024
+  title: Invented expenditure tables
+  url: https://example.org/figures.xlsx
+passages:
+  north-2020:
+    - Allies agree on a new guideline and will spend at least 3% of their Gross Domestic Product (GDP) on defence every year.
+    - We have opened a joint school for cyber defence in Arvenia. It will train 400 students a year.
+    - Icebreakers will patrol the northern sea route in winter, and two harbours will be made deeper.
+    - We thank the Republic of Arvenia for the generous hospitality extended to us. We will meet again in Southbay.
+  south-2022:
+    - The joint school for cyber defence has moved to a larger building and now trains 900 students a year.
+    - We condemn the attacks on undersea cables and will protect the cables with a common patrol.
+    - We thank the Kingdom of Belmora for the generous hospitality extended to us in Southbay.
+figures_rows:  # metric, country, {year: value}
+  - [share_of_gdp, Arvenia, {2020: 3.21, 2021: 3.4, 2022: 3.65}]
+  - [share_of_gdp, Belmora, {2020: 1.1, 2021: 1.35, 2022: 1.72}]
+  - [share_of_gdp, Castria, {2020: 2.9, 2021: 3.05, 2022: 2.98}]
+  - [equipment_share, Arvenia, {2020: 21.5, 2021: 22.0, 2022: 25.25}]
+  - [equipment_share, Belmora, {2020: 12.0, 2021: 13.5, 2022: 14.75}]
+  - [equipment_share, Castria, {2020: 18.0, 2021: 20.5, 2022: 19.5}]
+  - [usd_current, Arvenia, {2020: 5120, 2021: 5480, 2022: 6010}]
+  - [usd_current, Belmora, {2020: 880, 2021: 1010, 2022: 1390}]
+  - [usd_current, Castria, {2020: 2400, 2021: 2610, 2022: 2700}]

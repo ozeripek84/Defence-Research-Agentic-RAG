@@ -1,0 +1,27 @@
+# NATO's own public texts and tables. Only this list, no text, is part of the repository:
+# `nra setup` downloads the files from nato.int. "names" is how a question can refer to a document.
+# "words" and "sha256" describe the extracted text.
+base: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/
+documents:
+  - {id: treaty-1949, title: The North Atlantic Treaty, date: 1949-04-04, path: 1949/04/04/the-north-atlantic-treaty, names: 'north atlantic treaty|washington treaty|(1949|founding|nato) treaty|articles? \d+'}
+  - {id: founding-act-1997, title: NATO-Russia Founding Act, date: 1997-05-27, path: 1997/05/27/founding-act, names: 'founding act'}
+  - {id: concept-2010, title: 2010 Strategic Concept, date: 2010-11-19, path: 2010/11/19/active-engagement-modern-defence, names: '2010 strategic concept|strategic concept (of|from) 2010|active engagement'}
+  - {id: lisbon-2010, title: Lisbon Summit Declaration, date: 2010-11-20, path: 2010/11/20/lisbon-summit-declaration, names: 'lisbon'}
+  - {id: chicago-2012, title: Chicago Summit Declaration, date: 2012-05-20, path: 2012/05/20/chicago-summit-declaration, names: 'chicago'}
+  - {id: wales-2014, title: Wales Summit Declaration, date: 2014-09-05, path: 2014/09/05/wales-summit-declaration, names: 'wales|newport'}
+  - {id: cyber-pledge-2016, title: Cyber Defence Pledge, date: 2016-07-08, path: 2016/07/08/cyber-defence-pledge, names: 'cyber defence pledge'}
+  - {id: resilience-2016, title: Commitment to Enhance Resilience, date: 2016-07-08, path: 2016/07/08/commitment-to-enhance-resilience, names: 'commitment to enhance resilience|resilience commitment'}
+  - {id: warsaw-2016, title: Warsaw Summit Communiqué, date: 2016-07-09, path: 2016/07/09/warsaw-summit-communique, names: 'warsaw'}
+  - {id: brussels-2018, title: Brussels Summit Declaration, date: 2018-07-11, path: 2018/07/11/brussels-summit-declaration, names: 'brussels.{0,30}2018|2018.{0,30}brussels'}
+  - {id: london-2019, title: London Declaration, date: 2019-12-04, path: 2019/12/04/london-declaration, names: 'london'}
+  - {id: brussels-2021, title: Brussels Summit Communiqué, date: 2021-06-14, path: 2021/06/14/brussels-summit-communique, names: 'brussels.{0,30}2021|2021.{0,30}brussels'}
+  - {id: concept-2022, title: 2022 Strategic Concept, date: 2022-06-29, url: https://www.nato.int/content/dam/nato/webready/documents/publications-and-reports/strategic-concepts/2022/290622-strategic-concept.pdf, names: '2022 strategic concept|strategic concept (of|from) 2022|(current|latest|new) strategic concept'}
+  - {id: madrid-2022, title: Madrid Summit Declaration, date: 2022-06-29, path: 2022/06/29/madrid-summit-declaration, names: 'madrid'}
+  - {id: vilnius-2023, title: Vilnius Summit Communiqué, date: 2023-07-11, path: 2023/07/11/vilnius-summit-communique, names: 'vilnius'}
+  - {id: washington-2024, title: Washington Summit Declaration, date: 2024-07-10, path: 2024/07/10/washington-summit-declaration, names: 'washington (summit|declaration)|summit in washington|2024 summit'}
+  - {id: hague-2025, title: The Hague Summit Declaration, date: 2025-06-25, path: 2025/06/25/the-hague-summit-declaration, names: 'hague'}
+  - {id: ankara-2026, title: The Ankara Summit Declaration, date: 2026-07-08, path: 2026/07/08/the-ankara-summit-declaration, names: 'ankara'}
+figures:
+  id: figures-2026
+  title: Defence Expenditures of NATO Countries (2014-2026)
+  url: https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.xlsx

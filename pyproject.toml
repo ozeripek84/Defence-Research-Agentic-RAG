@@ -1,0 +1,53 @@
+[project]
+name = "nato-research-agent"
+version = "0.1.0"
+description = "A research agent that answers questions from NATO's public summit texts and defence expenditure tables, step by step, with every number checked against its source."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "anthropic>=2.25",
+    "beautifulsoup4>=4.12",
+    "huggingface-hub>=2.8",
+    "langgraph>=1.3",
+    "numpy>=2.0",
+    "onnxruntime>=1.32",
+    "openai>=3.76",
+    "openpyxl>=3.1",
+    "pypdf>=7.4",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "qdrant-client>=1.21",
+    "tokenizers>=0.23,<1",
+]
+
+[project.urls]
+Repository = "https://github.com/ozeripek84/NATO-Research-Agentic-RAG"
+
+[project.scripts]
+nra = "natoresearch.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/natoresearch"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["SIM905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["evals"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.14",
+]

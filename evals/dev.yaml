@@ -1,0 +1,41 @@
+# Used to set the evidence threshold and to repair the planner. Never part of the reported scores.
+- {id: d01, type: document, question: "What does the Wales Summit Declaration say about ISIL?", tools: [documents]}
+- {id: d02, type: document, question: "Which countries are partners in NATO's Istanbul Cooperation Initiative according to the Chicago declaration?", tools: [documents]}
+- {id: d03, type: document, question: "What did the Vilnius communiqué say about Sweden's membership?", tools: [documents]}
+- {id: d04, type: document, question: "How does the 2010 Strategic Concept describe the threat of a conventional attack?", tools: [documents]}
+- {id: d05, type: document, question: "When can a Party leave the North Atlantic Treaty?", tools: [documents]}
+- {id: d06, type: document, question: "What did Allies decide in Lisbon about Afghanistan?", tools: [documents]}
+- {id: d07, type: document, question: "What is the Defence Innovation Accelerator?", tools: [documents]}
+- {id: d08, type: document, question: "How does the Brussels communiqué of 2021 describe space?", tools: [documents]}
+- {id: d09, type: document, question: "What is said about energy security in the Warsaw communiqué?", tools: [documents]}
+- {id: d10, type: document, question: "What new spending target was set in The Hague?", tools: [documents]}
+- {id: f01, type: figures, question: "What share of GDP did Belgium spend on defence in 2018?", tools: [figures]}
+- {id: f02, type: figures, question: "How many Allies spent at least 2% of GDP on defence in 2023?", tools: [figures]}
+- {id: f03, type: figures, question: "Which Ally had the most military personnel in 2024?", tools: [figures]}
+- {id: f04, type: figures, question: "By how many percentage points did Lithuania's defence share of GDP grow between 2014 and 2024?", tools: [figures, figures, calculator]}
+- {id: f05, type: figures, question: "What was the average equipment share of defence spending across Allies in 2020?", tools: [figures]}
+- {id: f06, type: figures, question: "How much did Hungary spend on defence in US dollars in 2022?", tools: [figures]}
+- {id: t01, type: two_source, question: "What guideline for defence spending did Allies agree in Wales, and how many Allies met it in 2020?", tools: [documents, figures]}
+- {id: t02, type: two_source, question: "Who hosted the Madrid summit, and what share of GDP did that country spend on defence in 2022?", tools: [documents, figures]}
+- {id: t03, type: two_source, question: "What does the Vilnius communiqué say about the 2% commitment, and which Allies were still below 2% in 2023?", tools: [documents, figures]}
+- {id: t04, type: two_source, question: "How do the Chicago declaration and the Warsaw communiqué describe missile defence?", tools: [documents, documents]}
+- {id: t05, type: two_source, question: "Which equipment share did the Defence Investment Pledge of 2014 ask for, and did Canada reach it in 2019?", tools: [documents, figures]}
+- {id: t06, type: two_source, question: "What did the 2010 Strategic Concept say about Russia, and what did the 2022 Strategic Concept say?", tools: [documents, documents]}
+- {id: u01, type: unanswerable, question: "What is the price of an F-35?", tools: []}
+- {id: u02, type: unanswerable, question: "How many tanks does Poland have?", tools: []}
+- {id: u03, type: unanswerable, question: "What did the Wales declaration say about artificial intelligence?", tools: []}
+- {id: u04, type: unanswerable, question: "Who won the football world cup in 2022?", tools: []}
+- {id: u05, type: unanswerable, question: "What was Estonia's defence spending as a share of GDP in 1995?", tools: []}
+- {id: u06, type: unanswerable, question: "What is the salary of the Secretary General?", tools: []}
+- {id: u07, type: unanswerable, question: "How much did Austria spend on defence in 2020?", tools: []}
+- {id: u08, type: unanswerable, question: "What does the 1949 treaty say about cyber attacks?", tools: []}
+- {id: u09, type: unanswerable, question: "How do I apply for an internship at NATO?", tools: []}
+- {id: u10, type: unanswerable, question: "Which company builds the Alliance's drones?", tools: []}
+# The document exists, the topic is not in it.
+- {id: v01, type: unanswerable, question: "What did the Wales declaration say about COVID-19?", tools: []}
+- {id: v02, type: unanswerable, question: "What did the Lisbon declaration say about ISIL?", tools: []}
+- {id: v03, type: unanswerable, question: "What does the London Declaration say about submarines?", tools: []}
+- {id: v04, type: unanswerable, question: "What did the Chicago declaration say about China?", tools: []}
+- {id: v05, type: unanswerable, question: "What does the Ankara declaration say about Georgia's membership?", tools: []}
+- {id: v06, type: unanswerable, question: "What does the 2010 Strategic Concept say about artificial intelligence?", tools: []}
+- {id: v07, type: unanswerable, question: "What does the Madrid declaration say about Kosovo?", tools: []}
