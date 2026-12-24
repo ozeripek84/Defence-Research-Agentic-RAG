@@ -211,6 +211,6 @@ NATO's [terms for the use of its content](https://www.nato.int/en/about-us/offic
 - "Photos, videos and articles are released under the legally recognized terms of 'Fair Use'" to the press, academia, non-profits and the general public.
 - Third parties need permission in advance to use the logo, the name or the emblems.
 
-The terms do not say in so many words that the texts may be redistributed in a dataset. So this repository holds only the addresses, no text collection, no table, no logo. (A search index built from the texts was committed by mistake during development. It is removed, but older commits still contain it.) The tests run on a small invented corpus about countries that do not exist. Answers quote short passages and name the source.
+The terms do not say in so many words that the texts may be redistributed in a dataset. So this repository holds only the addresses, no text collection, no table, no logo; `dra setup` fetches the files from the source, and CI fails if anything but the two lists is committed under `data/`. The tests run on a small invented corpus about countries that do not exist. Answers quote short passages and name the source.
 
 Search models: [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT) and [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache 2.0). Language model: [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) (Apache 2.0).
