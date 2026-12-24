@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from natoresearch import figures, store
-from natoresearch.store import Hit
+from defence_research import figures, store
+from defence_research.store import Hit
 
 
 @dataclass

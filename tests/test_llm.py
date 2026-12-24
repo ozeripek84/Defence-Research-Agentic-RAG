@@ -7,8 +7,8 @@ import httpx2
 import openai
 import pytest
 
-from natoresearch import config, llm
-from natoresearch.planner import SCHEMA
+from defence_research import config, llm
+from defence_research.planner import SCHEMA
 
 
 @pytest.fixture

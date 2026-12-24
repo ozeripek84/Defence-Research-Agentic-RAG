@@ -1,5 +1,5 @@
 # NATO's own public texts and tables. Only this list, no text, is part of the repository:
-# `nra setup` downloads the files from nato.int. "names" is how a question can refer to a document.
+# `dra setup` downloads the files from nato.int. "names" is how a question can refer to a document.
 # "words" and "sha256" describe the extracted text.
 base: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/
 documents:

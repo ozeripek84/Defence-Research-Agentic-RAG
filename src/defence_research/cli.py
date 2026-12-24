@@ -1,8 +1,8 @@
-"""nra setup | nra ask "question" [--no-model] [--draw]"""
+"""dra setup | dra ask "question" [--no-model] [--draw]"""
 
 import argparse
 
-from natoresearch import agent, config, sources, store, trace
+from defence_research import agent, config, sources, store, trace
 
 
 def setup() -> None:
@@ -15,7 +15,7 @@ def setup() -> None:
 
 def ask(question: str, use_model: bool, draw: bool) -> None:
     if not (config.DATA / "index").exists():
-        raise SystemExit("Run `nra setup` first.")
+        raise SystemExit("Run `dra setup` first.")
     report = agent.Agent(use_model=use_model).ask(question)
     path = trace.save(report)
     print(report.answer)
@@ -29,7 +29,7 @@ def ask(question: str, use_model: bool, draw: bool) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="nra", description=__doc__)
+    parser = argparse.ArgumentParser(prog="dra", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("setup", help="download the public sources and build the index")
     p = commands.add_parser("ask", help="answer one question")

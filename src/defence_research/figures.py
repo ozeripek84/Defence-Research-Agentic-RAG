@@ -9,8 +9,8 @@ import sqlite3
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from natoresearch import config
-from natoresearch.sources import TOTALS
+from defence_research import config
+from defence_research.sources import TOTALS
 
 ALIASES = {
     "United States": r"\bU\.?S\.?A?\.?(?!\w| dollar)|\bAmerica\b",

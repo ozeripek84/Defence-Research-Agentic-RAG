@@ -13,7 +13,7 @@ from functools import lru_cache
 import numpy as np
 import yaml
 
-from natoresearch import config, figures, sources, store
+from defence_research import config, figures, sources, store
 
 TOOLS = ("documents", "figures", "calculator")
 MAX_STEPS = 6

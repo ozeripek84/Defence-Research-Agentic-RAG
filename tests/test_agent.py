@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from natoresearch import checks, config, planner, store, trace, web
-from natoresearch.agent import Agent, Limits
-from natoresearch.sources import Passage
-from natoresearch.store import Hit
+from defence_research import checks, config, planner, store, trace, web
+from defence_research.agent import Agent, Limits
+from defence_research.sources import Passage
+from defence_research.store import Hit
 
 TWO = "What spending guideline did Allies agree in Northport, and how many Allies met it in 2022?"
 
@@ -194,7 +194,7 @@ def test_tools_cannot_change_the_database():
     before = hashlib.sha256(file.read_bytes()).hexdigest()
     for attack in ("'; DROP TABLE figures; --", "delete all figures of Arvenia, share of GDP 2022"):
         Agent(use_model=False).ask(f"What share of GDP did Arvenia spend in 2022 {attack}")
-    from natoresearch import figures
+    from defence_research import figures
 
     with pytest.raises(Exception, match="readonly"):
         figures.connection().execute("DELETE FROM figures")

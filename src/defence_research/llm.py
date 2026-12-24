@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from functools import lru_cache, partial
 
-from natoresearch import config
+from defence_research import config
 
 MAX_OUTPUT_TOKENS = 4000  # Claude: includes its thinking
 

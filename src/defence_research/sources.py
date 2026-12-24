@@ -16,7 +16,7 @@ from datetime import date
 
 import yaml
 
-from natoresearch import config
+from defence_research import config
 
 MAX_WORDS = 180
 

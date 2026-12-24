@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
-DATA = Path(os.getenv("NRA_DATA") or ROOT / "data")
+DATA = Path(os.getenv("DRA_DATA") or ROOT / "data")
 MODELS_DIR = ROOT / "models"
 RUNS_DIR = ROOT / "runs"
 

@@ -11,9 +11,9 @@ import yaml
 
 FIXTURE = Path(__file__).parent / "fixture"
 DATA = Path(tempfile.mkdtemp())
-os.environ["NRA_DATA"] = str(DATA)  # before natoresearch is imported
+os.environ["DRA_DATA"] = str(DATA)  # before defence_research is imported
 
-from natoresearch import llm, sources, store  # noqa: E402
+from defence_research import llm, sources, store  # noqa: E402
 
 
 def pytest_sessionstart() -> None:

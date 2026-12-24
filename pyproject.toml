@@ -1,7 +1,7 @@
 [project]
-name = "nato-research-agent"
+name = "defence-research-agent"
 version = "0.1.0"
-description = "A research agent that answers questions from NATO's public summit texts and defence expenditure tables, step by step, with every number checked against its source."
+description = "A research agent that answers questions from documents and tables that NATO publishes for everyone on nato.int, step by step, with every number checked against its source."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
@@ -22,17 +22,17 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/ozeripek84/NATO-Research-Agentic-RAG"
+Repository = "https://github.com/ozeripek84/Defence-Research-Agentic-RAG"
 
 [project.scripts]
-nra = "natoresearch.cli:main"
+dra = "defence_research.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/natoresearch"]
+packages = ["src/defence_research"]
 
 [tool.ruff]
 line-length = 100

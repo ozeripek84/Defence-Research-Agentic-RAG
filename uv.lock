@@ -796,7 +796,7 @@ wheels = [
 ]
 
 [[package]]
-name = "nato-research-agent"
+name = "defence-research-agent"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

@@ -11,7 +11,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: models-${{ hashFiles('src/natoresearch/store.py') }}
+          key: models-${{ hashFiles('src/defence_research/store.py') }}
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .

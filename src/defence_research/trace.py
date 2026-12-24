@@ -6,8 +6,8 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from natoresearch import config
-from natoresearch.agent import Report
+from defence_research import config
+from defence_research.agent import Report
 
 
 def save(report: Report) -> Path:

@@ -9,7 +9,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-from natoresearch.sources import Passage
+from defence_research.sources import Passage
 
 
 def recorded(path: Path) -> Callable[[str], list[Passage]]:

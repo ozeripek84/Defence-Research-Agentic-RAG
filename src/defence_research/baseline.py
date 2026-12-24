@@ -10,9 +10,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
 
-from natoresearch import agent, checks, config, figures, llm, planner, sources, store
-from natoresearch.sources import Passage
-from natoresearch.store import Hit
+from defence_research import agent, checks, config, figures, llm, planner, sources, store
+from defence_research.sources import Passage
+from defence_research.store import Hit
 
 TOP_K = 8
 

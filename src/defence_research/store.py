@@ -11,8 +11,8 @@ import numpy as np
 from qdrant_client import QdrantClient
 from qdrant_client import models as q
 
-from natoresearch import config, sources
-from natoresearch.sources import Passage
+from defence_research import config, sources
+from defence_research.sources import Passage
 
 EMBEDDER = ("Xenova/bge-small-en-v1.5", "ea104dacec62c0de699686887e3f920caeb4f3e3")
 GRADER = ("Xenova/ms-marco-MiniLM-L-6-v2", "a09144355adeed5f58c8ed011d209bf8ee5a1fec")

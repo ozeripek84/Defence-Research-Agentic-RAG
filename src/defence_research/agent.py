@@ -15,10 +15,10 @@ from typing import Annotated, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from natoresearch import calculator, checks, figures, llm, planner, store
-from natoresearch.checks import Evidence
-from natoresearch.planner import Step
-from natoresearch.store import Hit
+from defence_research import calculator, checks, figures, llm, planner, store
+from defence_research.checks import Evidence
+from defence_research.planner import Step
+from defence_research.store import Hit
 
 TOP_K = 4
 
