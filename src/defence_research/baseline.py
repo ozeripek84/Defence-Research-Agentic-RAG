@@ -20,7 +20,9 @@ TOP_K = 8
 def table_passages() -> list[Passage]:
     """One passage per metric and country, and one per metric and year."""
     db = figures.connection()
-    metrics = {m: (label, unit) for m, label, unit in db.execute("SELECT * FROM metrics")}
+    metrics = {
+        m: (label, unit) for m, label, unit in db.execute("SELECT metric, label, unit FROM metrics")
+    }
     lines = defaultdict(list)
     for metric, country, year, value in db.execute(
         "SELECT metric, country, year, value FROM figures ORDER BY metric, year, country"
