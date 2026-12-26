@@ -32,6 +32,8 @@ The flow is a [LangGraph](https://docs.langchain.com/oss/python/langgraph/overvi
 
 ## Results
 
+**The model is small, on purpose.** The answers were written by `qwen2.5:0.5b`, a very small model that runs on a laptop, so the method carries the score: the same model gets 29 of 48 right in all three runs with the agent and 6 with a single search. When the agent only quotes its evidence and no model writes, it gets 37. I expect a stronger model to write better than this one, but that was not measured.
+
 48 questions, written after the agent was finished and committed before the first run. "Plain RAG" is one search and one model call, with the same embedding model, grader, threshold and language model; the tables are written out as passages so that it can find the figures too. It gets eight passages; the agent gets four per search, plus the rest of the best paragraph if that is stored in parts.
 
 ### Finding the evidence (no language model involved)
