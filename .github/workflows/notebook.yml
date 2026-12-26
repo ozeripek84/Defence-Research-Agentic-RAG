@@ -1,0 +1,28 @@
+# Runs walkthrough.ipynb from top to bottom on an empty machine and turns red if a cell fails. The notebook with its
+# outputs is the only thing that is kept: no data, no cache.
+name: Notebook
+on:
+  push:
+    paths: [walkthrough.ipynb, "src/**", "evals/results/**", "evals/*.yaml", evals/readme_tables.py, data/router_examples.yaml, "tests/fixture/**", uv.lock, ".github/workflows/notebook.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked --group notebook
+      - name: From top to bottom, in at most 8 GB
+        run: |
+          /usr/bin/time -f "%M" -o memory.log uv run --no-sync jupyter nbconvert --to notebook --execute --inplace walkthrough.ipynb
+          echo "peak memory: $(tail -1 memory.log) KB" && test "$(tail -1 memory.log)" -lt 8000000
+      - name: Small enough to show
+        run: ls -l walkthrough.ipynb && test "$(stat -c %s walkthrough.ipynb)" -lt 1500000
+      - uses: actions/upload-artifact@v7
+        with:
+          name: walkthrough
+          path: walkthrough.ipynb
+          retention-days: 3

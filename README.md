@@ -10,6 +10,15 @@
 
 This agent splits the question, sends each part to the right tool, searches again when the evidence is weak, and shows a number only if it is in a source.
 
+## Purpose
+
+- **The problem.** An agent has many parts that can fail, and its answer still sounds good. "It looks right" is not a test.
+- **The data.** Questions about texts and tables that NATO publishes for everyone, each with the tools, the evidence and the key facts that it needs. Some of them have no answer in the sources.
+- **The method.** The agent against one plain search with the same models, each part checked on its own, two controls that break the agent on purpose, and a second set of questions that nobody had used for repairs.
+- **What I learned.** An agent pays off when a question needs two sources. A check in code stops invented numbers, but not wrong statements. And a score on questions that were used for repairs looks better than it should.
+
+[walkthrough.ipynb](walkthrough.ipynb) teaches the way there step by step: the measures by hand, the agent live on an invented corpus, the small classifier that chooses the tool, and what 48 questions can prove. `uv run --group notebook jupyter lab walkthrough.ipynb` opens it; no language model and no NATO text is needed.
+
 ```mermaid
 flowchart LR
   Q([question]) --> P[plan<br/>split, choose tools]
